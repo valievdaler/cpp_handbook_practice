@@ -1,29 +1,13 @@
 package main
 
-import "fmt"
-
-var pc [256]byte
-
-func init() {
-	for i := range pc {
-		pc[i] = pc[i/2] + byte(i&1)
-	}
-}
-
-func PopCount(x uint64) int {
-	return int(
-		pc[byte((x>>(0*8)))] +
-			pc[byte((x>>(1*8)))] +
-			pc[byte((x>>(2*8)))] +
-			pc[byte((x>>(3*8)))] +
-			pc[byte((x>>(4*8)))] +
-			pc[byte((x>>(5*8)))] +
-			pc[byte((x>>(6*8)))] +
-			pc[byte((x>>(7*8)))])
-
-}
+import (
+	"fmt"
+	"unicode/utf8"
+)
 
 func main() {
-
-	fmt.Println(PopCount(256))
+	fmt.Println(len("Hello"))                     // 5
+	fmt.Println(len("Привет"))                    // 12
+	fmt.Println(len("你好"))                        // 6
+	fmt.Println(utf8.RuneCountInString("😊")) // 4
 }
