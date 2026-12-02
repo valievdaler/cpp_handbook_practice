@@ -1,26 +1,25 @@
 package main
 
-import "fmt"
+import (
+	"bufio"
+	"fmt"
+	"os"
+)
 
-func equal(x, y map[string]int) bool {
-	if len(x) != len(y) {
-		return false
-	}
-	for k, xv := range x {
-		if yv, ok := y[k]; !ok || yv != xv {
-			return false
+func main() {
+	seen := make(map[string]bool)
+	input := bufio.NewScanner(os.Stdin)
+	for input.Scan() {
+		line := input.Text()
+		if !seen[line] {
+			seen[line] = true
+			fmt.Println(line)
 		}
 	}
-	return true
-}
-func main() {
 
-	x := make(map[string]int)
-	y := make(map[string]int)
-
-	x["Daler"] = 20
-	y["Jakha"] = 23
-
-	fmt.Println(equal(x, y))
+	if err := input.Err(); err != nil {
+		fmt.Fprintf(os.Stderr, "dedup %v\n", err)
+		os.Exit(1)
+	}
 
 }
