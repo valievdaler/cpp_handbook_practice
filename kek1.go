@@ -1,26 +1,26 @@
 package main
 
-import (
-	"fmt"
-	"sort"
-)
+import "fmt"
 
+func equal(x, y map[string]int) bool {
+	if len(x) != len(y) {
+		return false
+	}
+	for k, xv := range x {
+		if yv, ok := y[k]; !ok || yv != xv {
+			return false
+		}
+	}
+	return true
+}
 func main() {
 
-	phones := map[string]int{
-		"Daler": 998505789900,
-		"Andrey":111111111,
-		"Jakha":22222222,
-	}
+	x := make(map[string]int)
+	y := make(map[string]int)
 
-	var names []string
+	x["Daler"] = 20
+	y["Jakha"] = 23
 
-	for name:=range phones{
-		names = append(names, name)
-	}
+	fmt.Println(equal(x, y))
 
-	sort.Strings(names)
-	for _,phone:=range names{
-		fmt.Println(phone)
-	}
 }
