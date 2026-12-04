@@ -1,69 +1,57 @@
 package main
 
-import (
-	"bufio"
-	"fmt"
-	"os"
-	"strconv"
-)
+import "fmt"
 
-type Employee struct {
-	ID         string
-	full_name  string
-	occupation string
+type Tree struct {
+	value       int
+	left, right *Tree
 }
 
-var p1 Employee
-var employee []Employee
+func add(t *Tree, value int) *Tree {
+	if t == nil {
+		t = new(Tree)
+		t.left = nil
+		t.right = nil
+		t.value = value
+		return t
+	}
+
+	if value < t.value {
+		t.left = add(t.left, value)
+	} else {
+		t.right = add(t.right, value)
+	}
+
+	return t
+}
+
+func appendValue(result []int, t *Tree) []int {
+	if t == nil {
+		
+		return result
+	} else {
+		result = appendValue(result, t.left)
+		result = append(result, t.value)
+		result = appendValue(result, t.right)
+	}
+	return result
+}
+
+func sort(values []int) {
+
+	var root *Tree
+	for _, v := range values {
+		root = add(root, v)
+	}
+
+	appendValue(values[:0], root)
+
+}
 
 func main() {
 
-	scanner := bufio.NewScanner(os.Stdin)
-	var choice int
-	for choice != 3 {
-		fmt.Println("Enter your choice:")
-		scanner.Scan()
-		n, err := strconv.Atoi(scanner.Text())
-		if err != nil {
-			fmt.Println("Invalid choice")
-			continue
-		}
+	num := []int{6, 2, 3, 43, 4}
+	sort(num)
+	fmt.Print(num)
 
-		choice = n
-
-		switch choice {
-		case 1:
-
-			fmt.Println("Enter your full name:")
-			scanner.Scan()
-			p1.full_name = scanner.Text()
-
-			fmt.Println("Enter your ID:")
-			scanner.Scan()
-			p1.ID = scanner.Text()
-
-			fmt.Println("Enter your occupation:")
-			scanner.Scan()
-			p1.occupation = scanner.Text()
-
-			employee = append(employee, p1)
-
-		case 2:
-
-			for i, employees := range employee {
-				fmt.Println("Employee N_", i+1)
-				fmt.Println("Name:", employees.full_name)
-				fmt.Println("ID:", employees.ID)
-				fmt.Println("Occupation:", employees.occupation)
-			}
-
-		case 3:
-			fmt.Print("Bye")
-			return
-
-		default:
-			fmt.Println("Invalid choice")
-		}
-
-	}
 }
