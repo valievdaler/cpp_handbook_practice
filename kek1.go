@@ -3,35 +3,45 @@ package main
 import (
 	"encoding/json"
 	"fmt"
+	"os"
+	"strings"
 )
 
-type daler struct {
-	Name string `json:"name"`
-	Age  int    `json:"age"`
+type Daler struct {
+	Name     string `json:"name"`
+	Age      int    `json:"age"`
+	Position string `json:"position"`
 }
 
 func main() {
-
-	p1 := daler{
-		Name: "Daler",
-		Age:  19,
+	user := Daler{
+		Name:     "Daler",
+		Age:      19,
+		Position: "Backend Develepor",
 	}
 
-	data, err := json.Marshal(p1)
+	encoder := json.NewEncoder(os.Stdout)
+
+	err := encoder.Encode(user)
 	if err != nil {
 		fmt.Println(err)
 		return
 	}
-	fmt.Println(string(data))
 
-	info := []byte(`{
-	"name":"John",
-	"age":25
+	data := []byte(`{
+	"name": "Alex",
+    "age": 25,
+    "position": "Go Developer"
 	}`)
-	err = json.Unmarshal(info, &p1)
-	if err!=nil{
+
+	reader:=strings.NewReader(string(data))
+	decoder:=json.NewDecoder(reader)
+	var p2 Daler
+	if err=decoder.Decode(&p2); err!=nil{
 		fmt.Println(err)
 		return
 	}
-	fmt.Println(p1.Name," ",p1.Age)
+	fmt.Println(p2.Age,p2.Name,p2.Position)
+
+	
 }
