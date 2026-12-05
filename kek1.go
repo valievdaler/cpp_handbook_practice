@@ -19,8 +19,19 @@ func main() {
 
 	data, err := json.Marshal(p1)
 	if err != nil {
-		fmt.Println("Error")
+		fmt.Println(err)
 		return
 	}
 	fmt.Println(string(data))
+
+	info := []byte(`{
+	"name":"John",
+	"age":25
+	}`)
+	err = json.Unmarshal(info, &p1)
+	if err!=nil{
+		fmt.Println(err)
+		return
+	}
+	fmt.Println(p1.Name," ",p1.Age)
 }
