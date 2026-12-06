@@ -6,50 +6,36 @@ import (
 )
 
 type User struct {
-	Name    string  `json:"name"`
-	Age     int     `json:"age"`
-	Address Address `json:"address"`
-}
-type Address struct {
-	City    string `json:"city"`
-	Country string `json:"country"`
+	Name string `json:"name"`
+	Age  int    `json:"age"`
 }
 
 func main() {
 
-	var user User
-	data := []byte(`{
+	var user []User
 
+	data := []byte(`[
+	{
 	"name":"Daler",
-	"age":19,
-	"address": {
-		"city":"Tashkent",
-		"country":"Uzbekistan"
+	"age":19
+	},
+
+	{
+	"name":"Shera",
+	"age":19
 	}
 	
-	}`)
+	
+	
+	]`)
 
-	err := json.Unmarshal(data,&user)
-
-	if err!=nil{
-		fmt.Println(err)
+	err := json.Unmarshal(data, &user)
+	if err != nil {
+		fmt.Print(err)
 		return
 	}
-	fmt.Println(user.Name,user.Age,user.Address.City,user.Address.Country)
-
-	user=User{
-		Name:"Alex",
-		Age:25,
-		Address:Address{
-			City:"London",
-			Country: "UK",
-		},
-	}
-
-	info,err1:=json.Marshal(user)
-	if err1!=nil{
-		fmt.Println(err1)
-		return
-	}
-	fmt.Println(string(info))
+	fmt.Println(user[0].Name)
+	fmt.Println(user[0].Age)
+	fmt.Println(user[1].Name)
+	fmt.Println(user[1].Age)
 }
