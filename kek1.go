@@ -16,20 +16,25 @@ type Address struct {
 }
 
 func main() {
-	user := User{
-		Name: "Daler",
-		Age:  19,
-		Address: Address{
-			City:    "Tashkent",
-			Country: "Uzbekistan",
-		},
-	}
 
-	data, err := json.Marshal(user)
-	if err != nil {
+	var user User
+	data := []byte(`{
+
+	"name":"Daler",
+	"age":19,
+	"address": {
+		"city":"Tashkent",
+		"country":"Uzbekistan"
+	}
+	
+	}`)
+
+	err := json.Unmarshal(data,&user)
+
+	if err!=nil{
 		fmt.Println(err)
 		return
 	}
-	fmt.Println(string(data))
+	fmt.Println(user.Name,user.Age,user.Address.City,user.Address.Country)
 
 }
