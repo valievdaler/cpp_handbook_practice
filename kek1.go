@@ -37,4 +37,19 @@ func main() {
 	}
 	fmt.Println(user.Name,user.Age,user.Address.City,user.Address.Country)
 
+	user=User{
+		Name:"Alex",
+		Age:25,
+		Address:Address{
+			City:"London",
+			Country: "UK",
+		},
+	}
+
+	info,err1:=json.Marshal(user)
+	if err1!=nil{
+		fmt.Println(err1)
+		return
+	}
+	fmt.Println(string(info))
 }
