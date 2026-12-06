@@ -5,20 +5,36 @@ import (
 	"fmt"
 )
 
-type Json struct {
-	Name string `json:"name"`
-	Age  int    `json:"age,omitempty"`
+type User struct {
+	Name     string  `json:"name"`
+	Age      int     `json:"age"`
+	Nickname *string `json:"nickname"`
 }
 
 func main() {
-	user := Json{
-		Name: "Daler",
+
+	nickname := "Relad"
+	user := User{
+		Name:     "Daler",
+		Age:      19,
+		Nickname: &nickname,
 	}
 
-	data, err := json.Marshal(user)
+	data := []byte(`{
+
+		"name":"Alex",
+		"Age":19,
+		"nickname":null
+
+
+	}`)
+	err := json.Unmarshal(data, &user)
 	if err != nil {
 		fmt.Println(err)
 		return
 	}
-	fmt.Println(string(data))
+	fmt.Println(user.Name)
+	fmt.Println(user.Age)
+	fmt.Println(user.Nickname)
+
 }
