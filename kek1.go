@@ -3,73 +3,36 @@ package main
 import (
 	"encoding/json"
 	"fmt"
+	"strings"
 )
 
-type Message struct {
-	Type string          `json:"type"`
-	Data json.RawMessage `json:"data"`
-}
-
-type Employee struct {
-	Name string `json:"name"`
-	Age  int    `json:"age"`
-}
-
-type Product struct {
-	Name1 string `json:"name1"`
-	Price int    `json:"price"`
+type User struct {
+	Name     string `json:"name"`
+	Age      int    `json:"age"`
+	Position string `json:"position"`
 }
 
 func main() {
-	var msg Message
-	data := []byte(`{
-"type":"employee",
-"data":{
-"name":"Daler",
-"age":19
 
-}
-	}`)
-	info := []byte(`{
-"type":"product",
-"data":{
-"name1":"MacBook",
-"price":1900
+	var user User
 
-}
-	}`)
+	data := `{
+	
+	"name":"Daler",
+	"age":19,
+	"position":"Backend Developer",
+	"gender":"male"
+	}`
 
-	messages := [][]byte{data, info}
-	for _, item := range messages {
-		err := json.Unmarshal(item, &msg)
-		if err != nil {
-			fmt.Println(err)
-			return
-		}
-		fmt.Println(msg.Type)
-		fmt.Println(string(msg.Data))
+	reader := strings.NewReader(data)
 
-		switch msg.Type {
-		case "employee":
-			var employee Employee
+	decoder := json.NewDecoder(reader)
 
-			err := json.Unmarshal(msg.Data, &employee)
-			if err != nil {
-				fmt.Println(err)
-				return
-			}
-			fmt.Println(employee.Name, employee.Age)
-		case "product":
-			var product Product
+	decoder.DisallowUnknownFields()
 
-			err := json.Unmarshal(msg.Data, &product)
-			if err != nil {
-				fmt.Println(err)
-				return
-			}
-			fmt.Println(product.Name1, product.Price)
-		}
-
+	if err := decoder.Decode(&user); err != nil {
+		fmt.Println(err)
+		return
 	}
-
+	fmt.Println(user.Name,user.Age,user.Position)
 }
