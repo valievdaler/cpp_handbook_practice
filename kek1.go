@@ -5,16 +5,28 @@ import (
 	"fmt"
 )
 
+type User struct {
+	Name string `json:"name"`
+	Num  int    `json:"num"`
+}
 
 func main() {
+	
 
-	user :=make(map[string]int)
+	user:= make(map[string]User)
 
-	user["Daler"] = 1234
-	user["Jakha"] = 4321
+	user["user-1"]=User{
+		Name:"Daler",
+		Num:1234,
+	}
 
-	data, err := json.Marshal(user)
-	if err != nil {
+	user["user-2"]=User{
+		Name:"Doni",
+		Num:4321,
+	}
+
+	data,err:=json.Marshal(user)
+	if err!=nil{
 		fmt.Println(err)
 		return
 	}
