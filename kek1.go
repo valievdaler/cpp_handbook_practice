@@ -2,14 +2,25 @@ package main
 
 import "fmt"
 
-func isAdult(age int) bool {
-	return age >=18
 
+type Employee struct{
+	Name string
+}
+func SearchEmployee(employee []Employee,name string)(Employee,bool){
+	for _,employees:=range employee{
+		if name==employees.Name{
+			return employees,true
+		}
+		
+	}
+	return Employee{},false
 }
 
 func main() {
-
-	fmt.Println(isAdult(15))
-	fmt.Println(isAdult(19))
-	fmt.Println(isAdult(25))
+list:=[]Employee{
+	{Name:"Daler"},
+	{Name:"Doni"},
+}
+fmt.Println(SearchEmployee(list,"Doni"))
+	
 }
