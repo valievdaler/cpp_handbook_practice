@@ -4,23 +4,28 @@ import "fmt"
 
 
 type Employee struct{
-	Name string
+	Salary float64
 }
-func SearchEmployee(employee []Employee,name string)(Employee,bool){
-	for _,employees:=range employee{
-		if name==employees.Name{
-			return employees,true
+
+func CalculateAverageSalary(employee []Employee)float64{
+	var total float64
+	if len(employee)==0{
+		return 0
+	}else{
+		for _,empl:=range employee{
+			total+=empl.Salary
 		}
-		
 	}
-	return Employee{},false
+	return total/float64(len(employee))
 }
 
 func main() {
-list:=[]Employee{
-	{Name:"Daler"},
-	{Name:"Doni"},
-}
-fmt.Println(SearchEmployee(list,"Doni"))
+	salary:=[]Employee{
+		{Salary:1000},
+		{Salary:2000},
+		{Salary:3000},
+	}
+
+	fmt.Println(CalculateAverageSalary(salary))
 	
 }
