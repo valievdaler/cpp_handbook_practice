@@ -11,19 +11,20 @@ type Template struct {
 }
 
 func main() {
-	data := Template{
-		Name: "Daler",
-		Age:  9,
+	data := []Template{
+		{Name: "Daler", Age: 19},
+		{Name: "Shera", Age: 19},
+		{Name: "Doni ", Age: 18},
 	}
 
 	templ, err := template.New("page").Parse(
-		`<h1>Hello,{{.Name}}!<h1>
+		`<h1>Hello Users!</h1>,
 
-		<p>Your age:{{.Age}}.<p>
-		{{if ge .Age 18}}
-		<p>Adult user<p>
-		{{else}}
-		<p>Young<p1>
+		<p>Names</p>,
+		
+		{{range .}},
+			<p>{{.Name}}</p>,
+			<p>{{.Age}}</p>
 		{{end}}
 		`,
 	)
