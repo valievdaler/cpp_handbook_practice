@@ -1,38 +1,39 @@
 package main
 
 import (
-	"encoding/json"
-	"fmt"
-	"strings"
+	"html/template"
+	"os"
 )
 
-type User struct {
-	Name     string `json:"name"`
-	Age      int    `json:"age"`
-	Position string `json:"position"`
+type Template struct {
+	Name string
+	Age  int
 }
 
 func main() {
-
-	var user User
-
-	data := `{
-	
-	"name":"Daler",
-	"age":19,
-	"position":"Backend Developer",
-	"gender":"male"
-	}`
-
-	reader := strings.NewReader(data)
-
-	decoder := json.NewDecoder(reader)
-
-	decoder.DisallowUnknownFields()
-
-	if err := decoder.Decode(&user); err != nil {
-		fmt.Println(err)
-		return
+	data := Template{
+		Name: "Daler",
+		Age:  9,
 	}
-	fmt.Println(user.Name,user.Age,user.Position)
+
+	templ, err := template.New("page").Parse(
+		`<h1>Hello,{{.Name}}!<h1>
+
+		<p>Your age:{{.Age}}.<p>
+		{{if ge .Age 18}}
+		<p>Adult user<p>
+		{{else}}
+		<p>Young<p1>
+		{{end}}
+		`,
+	)
+
+	if err != nil {
+		panic(err)
+	}
+
+	err = templ.Execute(os.Stdout, data)
+	if err != nil {
+		panic(err)
+	}
 }
