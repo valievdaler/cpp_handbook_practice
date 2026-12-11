@@ -2,18 +2,28 @@ package main
 
 import "fmt"
 
-func (Str) Alo(name string, age int, position string) {
-	fmt.Println("Name:\t", name, "\nAge:\t", age, "\nPosition:\t", position)
+type Str struct {
+	Name     string
+	Age      int
+	Position string
 }
 
-type Str struct {
-	Name string
+func (empl Str) EmployeePrint() {
+	fmt.Println(empl.Name,empl.Age,empl.Position)
+
+	
+
 }
 
 func main() {
 
-	var user Str
+	employees := []Str{
+		{Name: "Daler", Age: 19, Position: "Backender"},
+		{Name: "Doni", Age: 19, Position: "Dodik"},
+	}
 
-	user.Alo("Daler", 19, "Backend Developer")
+	for _, employee := range employees {
+		employee.EmployeePrint()
+	}
 
 }
