@@ -2,25 +2,26 @@ package main
 
 import "fmt"
 
-func Students(student map[string]int) (string, int) {
-	Name := ""
-	Score := 0
+type Chel struct {
+	Name string
+	Age  int
+	City string
+}
 
-	for name, score := range student {
-		if score > Score {
-			Score = score
-			Name = name
-		}
+type ChelList []Chel 
+
+func (c ChelList) display() {
+	for _, name := range c {
+		fmt.Println(name)
 	}
-	return Name, Score
 }
 
 func main() {
-	student := make(map[string]int)
-	student["Daler"] = 22
-	student["Doni"] = 33
-	student["Jakha"] = 44
+	c := ChelList{
+		{Name: "Daler", Age: 19, City: "Tashkent"},
+		{Name: "Doni", Age: 19, City: "Samarkand"},
+	}
 
-	fmt.Println(Students(student))
+	c.display()
 
 }
