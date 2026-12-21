@@ -2,25 +2,25 @@ package main
 
 import "fmt"
 
-func minMax(a, b, c int) (int, int) {
-	min := a
-	max := a
-	if min > b {
-		min = b
-	}
-	if min > c {
-		min = c
-	}
-	if b > max {
-		max = b
-	}
-	if c > max {
-		max = c
-	}
-	return min, max
+func Students(student map[string]int) (string, int) {
+	Name := ""
+	Score := 0
 
+	for name, score := range student {
+		if score > Score {
+			Score = score
+			Name = name
+		}
+	}
+	return Name, Score
 }
 
 func main() {
-	fmt.Print(minMax(10, 40, 1))
+	student := make(map[string]int)
+	student["Daler"] = 22
+	student["Doni"] = 33
+	student["Jakha"] = 44
+
+	fmt.Println(Students(student))
+
 }
