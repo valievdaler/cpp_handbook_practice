@@ -2,30 +2,18 @@ package main
 
 import "fmt"
 
-
-type Employee struct{
-	Salary float64
-}
-
-func CalculateAverageSalary(employee []Employee)float64{
-	var total float64
-	if len(employee)==0{
-		return 0
-	}else{
-		for _,empl:=range employee{
-			total+=empl.Salary
-		}
+func check(c int) {
+	result:=1
+	for c!=1{
+		result*=c
+		c--
+		
+		
 	}
-	return total/float64(len(employee))
+	fmt.Println(result)
 }
 
 func main() {
-	salary:=[]Employee{
-		{Salary:1000},
-		{Salary:2000},
-		{Salary:3000},
-	}
 
-	fmt.Println(CalculateAverageSalary(salary))
-	
+	check(5);
 }
