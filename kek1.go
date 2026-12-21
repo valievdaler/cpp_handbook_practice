@@ -8,20 +8,16 @@ type Chel struct {
 	City string
 }
 
-type ChelList []Chel 
+type ChelList []Chel
 
-func (c ChelList) display() {
-	for _, name := range c {
-		fmt.Println(name)
-	}
+func (c *Chel) change() {
+	c.Age++
 }
 
 func main() {
-	c := ChelList{
-		{Name: "Daler", Age: 19, City: "Tashkent"},
-		{Name: "Doni", Age: 19, City: "Samarkand"},
-	}
 
-	c.display()
-
+	var c Chel
+	c.Age = 19
+	(&c).change()
+	fmt.Println(c.Age)
 }
