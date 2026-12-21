@@ -2,18 +2,25 @@ package main
 
 import "fmt"
 
-func check(c int) {
-	result:=1
-	for c!=1{
-		result*=c
-		c--
-		
-		
+func minMax(a, b, c int) (int, int) {
+	min := a
+	max := a
+	if min > b {
+		min = b
 	}
-	fmt.Println(result)
+	if min > c {
+		min = c
+	}
+	if b > max {
+		max = b
+	}
+	if c > max {
+		max = c
+	}
+	return min, max
+
 }
 
 func main() {
-
-	check(5);
+	fmt.Print(minMax(10, 40, 1))
 }
