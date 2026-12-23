@@ -16,8 +16,8 @@ func (c *Chel) change() {
 
 func main() {
 
-	var c Chel
-	c.Age = 19
-	(&c).change()
+	c:=Chel{Age:19}
+	ptr:=&c
+	(ptr).Age=20
 	fmt.Println(c.Age)
 }
