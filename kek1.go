@@ -37,11 +37,23 @@ func totalArea(shape []Shape) float64 {
 	return result
 }
 
+func checkShape(s Shape){
+	circle,ok:=s.(Circle)
+	if ok{
+		fmt.Println(circle.Radius)
+	}else{
+		fmt.Println("Unknown Shape")
+	}
+}
+
 func main() {
 	r := Rectangle{Width: 5, Height: 10}
 	c := Circle{Radius: 3}
-	
+
 	s := []Shape{r, c}
 	fmt.Println(totalArea(s))
+
+	checkShape(c)
+	checkShape(r)
 
 }
