@@ -1,6 +1,8 @@
 package main
 
-import "fmt"
+import (
+	"fmt"
+)
 
 type Shape interface {
 	Area() float64
@@ -37,11 +39,13 @@ func totalArea(shape []Shape) float64 {
 	return result
 }
 
-func checkShape(s Shape){
-	circle,ok:=s.(Circle)
-	if ok{
-		fmt.Println(circle.Radius)
-	}else{
+func checkShape(s Shape) {
+	switch v := s.(type) {
+	case Circle:
+		fmt.Println("Circle Radius: ", v.Radius)
+	case Rectangle:
+		fmt.Println("Rectangle Width:", v.Width)
+	default:
 		fmt.Println("Unknown Shape")
 	}
 }
