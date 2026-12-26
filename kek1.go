@@ -2,23 +2,23 @@ package main
 
 import (
 	"fmt"
-	"time"
 )
 
-func count() {
-	for i := 0; i <= 10; i++ {
-		fmt.Println(i)
-	}
+func sendMessage(name string, ch chan string) {
+	ch <- name
 }
 
-func letters(){
-	for i:='A';i<='J';i++{
-		fmt.Printf("%c\n",i)
-	}
+func getMessage(ch chan string) {
+	name := <-ch
+	fmt.Println("Hello", name)
 }
 
 func main() {
-	go letters()
-	go count()
-	time.Sleep(time.Second)
+	ch := make(chan string)
+	name := "Daler"
+	go sendMessage(name, ch)
+	getMessage(ch)
+
+	
+
 }
