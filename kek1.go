@@ -1,24 +1,22 @@
 package main
 
-import (
-	"fmt"
-)
+import "fmt"
 
-func sendMessage(name string, ch chan string) {
-	ch <- name
-}
-
-func getMessage(ch chan string) {
-	name := <-ch
-	fmt.Println("Hello", name)
+func producer(ch chan int) {
+	for i := 1; i <= 5; i++ {
+		ch <- i
+	}
 }
 
 func main() {
-	ch := make(chan string)
-	name := "Daler"
-	go sendMessage(name, ch)
-	getMessage(ch)
 
-	
+	ch := make(chan int, 5)
+
+	go producer(ch)
+	var result int
+	for i := 1; i <= cap(ch); i++ {
+		result=<-ch
+		fmt.Println(result)
+	}
 
 }
