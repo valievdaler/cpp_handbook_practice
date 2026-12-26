@@ -1,63 +1,32 @@
 package main
 
-import (
-	"fmt"
-)
+import "fmt"
 
-type Shape interface {
-	Area() float64
-}
+func Get(value any) {
+	switch v := value.(type) {
+	case int:
+		fmt.Println("This is an integer", v)
+	case float64:
+		fmt.Println("This is a float64", v)
+	case string:
+		fmt.Println("this is a string", v)
+	case bool:
+		fmt.Println("this is bool",v)
+	case []int:
+		fmt.Println("this is a slice of integers", v)
+		for _, values := range v {
+			fmt.Println(values)
+		}
 
-type Rectangle struct {
-	Width  float64
-	Height float64
-}
-
-type Circle struct {
-	Radius float64
-}
-
-func (r Rectangle) Area() float64 {
-	return r.Height * r.Width
-}
-
-func (c Circle) Area() float64 {
-	return 3.14 * c.Radius * c.Radius
-}
-
-func printArea(s Shape) {
-	fmt.Println(s.Area())
-}
-
-func totalArea(shape []Shape) float64 {
-
-	var result float64
-	for _, area := range shape {
-		result += area.Area()
-	}
-
-	return result
-}
-
-func checkShape(s Shape) {
-	switch v := s.(type) {
-	case Circle:
-		fmt.Println("Circle Radius: ", v.Radius)
-	case Rectangle:
-		fmt.Println("Rectangle Width:", v.Width)
 	default:
-		fmt.Println("Unknown Shape")
+		fmt.Println("Unknown", v)
 	}
 }
 
 func main() {
-	r := Rectangle{Width: 5, Height: 10}
-	c := Circle{Radius: 3}
-
-	s := []Shape{r, c}
-	fmt.Println(totalArea(s))
-
-	checkShape(c)
-	checkShape(r)
-
+	Get(1)
+	Get(1.1)
+	Get("Daler")
+	Get(false)
+	Get([]int{1,2,3,4})
 }
