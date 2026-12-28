@@ -2,21 +2,22 @@ package main
 
 import "fmt"
 
-func producer(ch chan int) {
-	for i := 1; i <= 5; i++ {
+func send(ch chan<- int,num int) {
+	for i := 0; i < num; i++ {
 		ch <- i
 	}
 }
-
-func main() {
-
-	ch := make(chan int, 5)
-
-	go producer(ch)
-	var result int
-	for i := 1; i <= cap(ch); i++ {
-		result=<-ch
-		fmt.Println(result)
+func receive(ch <-chan int) {
+	for i := 0; i < 5; i++ {
+		result := <-ch
+		fmt.Print(result)
 	}
 
+}
+
+func main() {
+	ch := make(chan int)
+	num:=5
+	go send(ch,num)
+	receive(ch)
 }
