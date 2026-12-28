@@ -1,23 +1,33 @@
 package main
 
-import "fmt"
+import (
+	"fmt"
+	"sync"
+)
 
-func send(ch chan<- int,num int) {
-	for i := 0; i < num; i++ {
+func producer(ch chan<- int, start, end int, wg *sync.WaitGroup) {
+	defer wg.Done()
+	for i := start; i <= end; i++ {
 		ch <- i
 	}
-}
-func receive(ch <-chan int) {
-	for i := 0; i < 5; i++ {
-		result := <-ch
-		fmt.Print(result)
-	}
-
 }
 
 func main() {
 	ch := make(chan int)
-	num:=5
-	go send(ch,num)
-	receive(ch)
+	var wg sync.WaitGroup
+	wg.Add(2)
+
+	go producer(ch, 1, 5, &wg)
+	go producer(ch, 6, 10, &wg)
+
+	go func() {
+		wg.Wait()
+		close(ch)
+
+	}()
+
+	for value := range ch {
+		fmt.Println(value)
+	}
+
 }
