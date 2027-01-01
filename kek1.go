@@ -5,29 +5,26 @@ import (
 	"sync"
 )
 
-func producer(ch chan<- int, start, end int, wg *sync.WaitGroup) {
-	defer wg.Done()
-	for i := start; i <= end; i++ {
-		ch <- i
-	}
-}
-
 func main() {
-	ch := make(chan int)
+	counter := 0
+
+	var mut sync.Mutex
 	var wg sync.WaitGroup
-	wg.Add(2)
 
-	go producer(ch, 1, 5, &wg)
-	go producer(ch, 6, 10, &wg)
+	for i := 0; i < 5; i++ {
+		wg.Add(1)
 
-	go func() {
-		wg.Wait()
-		close(ch)
+		go func() {
+			defer wg.Done()
+			mut.Lock()
+			defer mut.Unlock()
+			
+			counter += 1000
+			
+		}()
 
-	}()
-
-	for value := range ch {
-		fmt.Println(value)
 	}
 
+	wg.Wait()
+	fmt.Println(counter)
 }
